@@ -57,10 +57,11 @@ def around(mask, before, after):
 
 def read(bag):
     reader = rosbag2_py.SequentialReader()
-    reader.open(rosbag2_py.StorageOptions(uri=bag, storage_id='sqlite3'), rosbag2_py.ConverterOptions('', ''))
-    wanted = ('/scan', '/sensors/imu/raw', '/sensors/core', '/sensors/servo_position_command')
+    reader.open(rosbag2_py.StorageOptions(uri=bag, storage_id=''), rosbag2_py.ConverterOptions('', ''))
+    # servo: the driver's echo of the command; recordings without it fall back to the command itself
+    wanted = ('/scan', '/sensors/imu/raw', '/sensors/core', '/sensors/servo_position_command', '/commands/servo/position')
     types = {t.name: get_message(t.type) for t in reader.get_all_topics_and_types() if t.name in wanted}
-    events, servo = [], []
+    events, servo = [], {'/sensors/servo_position_command': [], '/commands/servo/position': []}
     while reader.has_next():
         topic, data, rx = reader.read_next()
         if topic not in types:
@@ -75,8 +76,8 @@ def read(bag):
         elif topic == '/sensors/core':
             events.append((stamp(m.header), 1, len(events), (m.state.speed / ERPM_PER_MPS, m.state.current_motor)))
         else:
-            servo.append((rx * 1e-9, m.data))
-    return events, np.array(servo)
+            servo[topic].append((rx * 1e-9, m.data))
+    return events, np.array(servo['/sensors/servo_position_command'] or servo['/commands/servo/position'])
 
 
 def main(session, out, segments):
