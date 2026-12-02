@@ -6,7 +6,13 @@
   "race3_1130_231042.npz": "bcc0c7b94572ec92d44f21c2135a2a6abdd49c372f6a1a106cd4d275db7a0ad5",
   "race3_1130_231326.npz": "9c1ccd2e7b84717ac1f889802ab913894643f577371e4bad57abf4d0593eacce",
   "race3_1130_232116.npz": "6fff3513c27df3cec467cb5d56e5f2a25a1fa6bd65d738d996dd811779a65b26",
-  "race3_1130_232202.npz": "5dc3c585c6fb40f115d7935b2a34a1f88ed0e02895aa53a763828f9eba0ce737"
+  "race3_1130_232202.npz": "5dc3c585c6fb40f115d7935b2a34a1f88ed0e02895aa53a763828f9eba0ce737",
+  "race3_1202_124122.npz": "d9f38483e28ac8d02196d23b54aff9b6e279db5f4e470ce7ca5206cc74a80b70",
+  "race3_1202_135329.npz": "6d2552dd2b27e0f7aeda48e6b221aac6d8522183a1d00ca40cd80813506d1a30",
+  "race3_1202_135706.npz": "7912c755a023ede350f9add929b25d5999af648f5127959923b59c0d789a0573",
+  "race3_1202_141536.npz": "ebdbfc7e9a263eddb2ed0545f5c2fdb6f81518f11d43bff0984b64b9906ca367",
+  "race3_1202_143057.npz": "cf10345a86d351e130bb6eb2b3eb19811f046faeff146a78856516bd4bbd48e7",
+  "race3_1202_143621.npz": "512ab44d396bba16a86dabd483ca7e2a47adb0dfe01d92518dfd3be9c67bd82c"
  },
  "protected": {
   "vehicle": {
@@ -24,7 +30,8 @@
    "min_run_s": 1.0,
    "validation_every": 4,
    "validation_files": [
-    "race3_1130_231326.npz"
+    "race3_1130_231326.npz",
+    "race3_1202_143621.npz"
    ]
   },
   "rollout": {
