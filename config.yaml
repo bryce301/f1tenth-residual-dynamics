@@ -1,5 +1,5 @@
 # Vehicle, data and training settings for the classical-model fit and the residual network.
-# Branch levine1-floor: a separate model for the Levine 1st floor, trained from scratch on its own data.
+# Branch race3-floor: a separate model for the race3 track floor, trained from scratch on its own data.
 # Sections marked PROTECTED are checked by verify.py; do not change them (see 训练说明.md).
 
 # PROTECTED. Fixed quantities.
@@ -12,8 +12,8 @@ vehicle:
   # steering atan(L r / v)); v2 fitted the gain (-0.687) and overstated the steering angle by 39 %.
   servo_gain: -0.952
   servo_offset: 0.454
-  # Levine 1st floor: the 23250 ERPM limit (5.4 m/s) only acts in speed control (manual driving). Under the
-  # controller's current control the wheels spun up to 9.8 m/s on this floor, so the fade is moved out of the way.
+  # The 23250 ERPM limit (5.4 m/s) only acts in speed control (manual driving). Under the controller's current
+  # control the wheels spin well above it (11 m/s on race3), so the fade is moved out of the way.
   max_wheel_speed_mps: 12.0    # drive current fades out over the last 0.4 m/s
 
 # Identified by fit_classical.py: [initial value, lower bound, upper bound].
@@ -22,8 +22,8 @@ vehicle:
 identified:
   front_cornering_stiffness_nprad: [50.0, 10.0, 120.0]     # prior
   rear_cornering_stiffness_nprad: [50.0, 10.0, 120.0]      # prior
-  front_friction_coefficient: [0.45, 0.15, 1.2]            # Levine 1st floor is slippery: a quick fit gave about 0.33
-  rear_friction_coefficient: [0.45, 0.15, 1.2]             # and about 0.38
+  front_friction_coefficient: [0.45, 0.15, 1.2]            # v3 (Levine 2nd floor) 0.38, Levine 1st floor 0.36
+  rear_friction_coefficient: [0.45, 0.15, 1.2]             # v3 0.47, Levine 1st floor 0.42
   yaw_inertia_kgm2: [0.05, 0.02, 0.15]                     # prior
   driven_wheel_inertia_kgm2: [0.0012, 0.0008, 0.006]       # prior
   wheel_torque_per_amp_nm: [0.0223, 0.012, 0.035]          # data: 0.0987 m/s^2 per A
@@ -35,7 +35,7 @@ data:
   min_speed_mps: 0.8           # the model floors speed at 1 m/s; slower samples are not used
   min_run_s: 1.0               # shortest contiguous usable run
   validation_every: 4          # every 4th run (by length) is held out completely
-  validation_files: [levine1_1129_195903.npz]   # and this whole recording: a controller drift run the training never sees
+  validation_files: [race3_1130_231326.npz]   # and this whole recording (no impact, no wall contact): never seen in training
 
 rollout:
   step_s: 0.002                # PROTECTED. largest Euler step of the classical model

@@ -1,9 +1,12 @@
 {
  "data": {
-  "levine1_1129_195903.npz": "5a9f60270ed03ee595b97a0dbe4cd57bb6314a2158b7b00931aef37ac70ff121",
-  "levine1_1129_200733.npz": "459796487f008a17cf7db8de43fa3788cdd21d45d7799e428dea1fd7744fcad1",
-  "levine1_1129_210210.npz": "0967a6ca6dec264e766fae87f72785ec50aa505394dcb94f0af7f8622678801e",
-  "levine1_1129_211146.npz": "7ba36873324995fee8d4f797751c821d031c7b0efa3e3069d92f548531e2d1b9"
+  "race3_1130_230117.npz": "9860bab34e77f662ea43b964fdd7daaa61f7429cacf3111cac1c73b10f08ed78",
+  "race3_1130_230217.npz": "ffd95169c34bf3013736464c1b674a7a3da570106ff852b441f1c5328e4166b0",
+  "race3_1130_230614.npz": "071db23057c8b072fae1d1ff12a075c1ab86f3fccf654eed29fefa618141b8b2",
+  "race3_1130_231042.npz": "bcc0c7b94572ec92d44f21c2135a2a6abdd49c372f6a1a106cd4d275db7a0ad5",
+  "race3_1130_231326.npz": "9c1ccd2e7b84717ac1f889802ab913894643f577371e4bad57abf4d0593eacce",
+  "race3_1130_232116.npz": "6fff3513c27df3cec467cb5d56e5f2a25a1fa6bd65d738d996dd811779a65b26",
+  "race3_1130_232202.npz": "5dc3c585c6fb40f115d7935b2a34a1f88ed0e02895aa53a763828f9eba0ce737"
  },
  "protected": {
   "vehicle": {
@@ -21,7 +24,7 @@
    "min_run_s": 1.0,
    "validation_every": 4,
    "validation_files": [
-    "levine1_1129_195903.npz"
+    "race3_1130_231326.npz"
    ]
   },
   "rollout": {
