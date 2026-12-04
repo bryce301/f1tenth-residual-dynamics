@@ -5,7 +5,7 @@
 """
 import argparse
 import torch
-from core import (HERE, Fiala, describe, horizon_samples, load_config, load_sessions, rmse, rollout_error,
+from core import (HERE, use_device, Fiala, describe, horizon_samples, load_config, load_sessions, rmse, rollout_error,
                   save_json, split_runs, windows)
 
 
@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config'); parser.add_argument('--data', nargs='*')
     args = parser.parse_args()
+    use_device()
     config = load_config(args.config)
     runs, dt = load_sessions(config, args.data)
     train, val = split_runs(runs, config)

@@ -25,6 +25,14 @@ STATE_NAMES = ('yaw_rate', 'speed', 'sideslip', 'wheel_speed')
 HERE = Path(__file__).resolve().parent
 
 
+def use_device():
+    """hold-005 variant: TRAIN_DEVICE=cuda runs fitting / training on the GPU (default cpu)."""
+    import os
+    device = os.environ.get('TRAIN_DEVICE', 'cpu')
+    torch.set_default_device(device)
+    print(f'device: {device}', flush=True)
+
+
 def load_config(path=None):
     return yaml.safe_load(Path(path or HERE / 'config.yaml').read_text())
 
@@ -136,13 +144,18 @@ def rollout(classical, residual, state, controls, dt, config):
     Each recorded sample is integrated in equal Euler steps no longer than rollout.step_s.
     """
     r = config['rollout']
-    substeps, hold = math.ceil(dt / r['step_s'] - 1e-9), round(r['residual_hold_s'] / dt)
-    states, correction = [], 0.0
-    for k in range(controls.shape[1]):
-        if residual is not None and k % hold == 0:
-            correction = residual(torch.cat([state, controls[:, k:k + hold].mean(1)], -1))
-        for _ in range(substeps):
-            state = state + dt / substeps * (classical(torch.cat([state, controls[:, k]], -1)) + correction)
+    # hold-005 variant: the residual is re-evaluated every residual_hold_s of time (on the Euler sub-step grid),
+    # so the interval need not be a whole number of samples (0.05 s at 50 Hz data). Same as the controller with dt = hold.
+    substeps = math.ceil(dt / r['step_s'] - 1e-9); h = dt / substeps
+    hold_s, horizon = r['residual_hold_s'], controls.shape[1]
+    states, correction, next_eval = [], 0.0, 0.0
+    for k in range(horizon):
+        for j in range(substeps):
+            if residual is not None and (k * substeps + j) * h >= next_eval - h / 2:
+                stop = min(horizon, max(k + 1, round((next_eval + hold_s) / dt)))
+                correction = residual(torch.cat([state, controls[:, k:stop].mean(1)], -1))
+                next_eval += hold_s
+            state = state + h * (classical(torch.cat([state, controls[:, k]], -1)) + correction)
         states.append(state)
     return torch.stack(states, 1)
 
@@ -188,8 +201,8 @@ def split_runs(runs, config):
 def horizon_samples(config, dt, seconds=None):
     """Rollout length in samples; must be a whole number of residual intervals."""
     seconds = config['rollout']['horizon_s'] if seconds is None else seconds
-    n, hold = round(seconds / dt), round(config['rollout']['residual_hold_s'] / dt)
-    if n % hold:
+    n, intervals = round(seconds / dt), seconds / config['rollout']['residual_hold_s']
+    if abs(intervals - round(intervals)) > 1e-6:
         raise SystemExit(f'rollout of {seconds} s is not a multiple of residual_hold_s')
     return n
 
@@ -203,7 +216,7 @@ def windows(runs, horizon, stride):
             x0.append(s[i]); u.append(c[i:i + horizon]); x.append(s[i + 1:i + horizon + 1])
     if not x0:
         return (torch.zeros(0, 4), torch.zeros(0, horizon, 2), torch.zeros(0, horizon, 4))
-    return tuple(torch.from_numpy(np.stack(a)) for a in (x0, u, x))
+    return tuple(torch.as_tensor(np.stack(a), device=torch.get_default_device()) for a in (x0, u, x))
 
 
 def to_model_controls(classical, controls):
@@ -215,7 +228,7 @@ def rollout_error(classical, residual, batch, dt, config):
     """Scaled squared error of a rollout against the recorded states, and the raw error tensor."""
     x0, u, x = batch
     error = rollout(classical, residual, x0, to_model_controls(classical, u), dt, config) - x
-    scale = torch.tensor(config['rollout']['error_scale'])
+    scale = torch.tensor(config['rollout']['error_scale'], device=error.device)
     return ((error / scale) ** 2).mean(), error
 
 

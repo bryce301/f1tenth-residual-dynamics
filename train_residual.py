@@ -8,7 +8,7 @@ import argparse
 import copy
 import json
 import torch
-from core import (HERE, Fiala, Residual, describe, horizon_samples, load_config, load_sessions, rmse,
+from core import (HERE, use_device, Fiala, Residual, describe, horizon_samples, load_config, load_sessions, rmse,
                   rollout_error, split_runs, to_model_controls, windows)
 
 
@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--config'); parser.add_argument('--data', nargs='*')
     parser.add_argument('--hidden', type=int, nargs='+')
     args = parser.parse_args()
+    use_device()
     config = load_config(args.config); c = config['residual']
     torch.manual_seed(0)
     runs, dt = load_sessions(config, args.data)
@@ -66,7 +67,7 @@ def main():
     print(f'  scaled error {baseline[0].item():.4f} -> {final[0].item():.4f} ({change:+.0f} %)')
     if change > -5:
         print('  The residual does not clearly help on held-out data.')
-    torch.save(residual.state_dict(), HERE / 'out' / f'residual_{name}.pt')
+    torch.save({k: v.cpu() for k, v in residual.state_dict().items()}, HERE / 'out' / f'residual_{name}.pt')
     print(f'wrote out/residual_{name}.pt')
 
 

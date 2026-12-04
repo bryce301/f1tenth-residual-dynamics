@@ -1,5 +1,6 @@
 # Vehicle, data and training settings for the classical-model fit and the residual network.
 # Branch race3-floor-v2: a separate model for the race3 track floor, trained from scratch on 13 race3 recordings (7 hand-driven, 6 MPPI).
+# Variant race3-v2-hold005: residual_hold_s 0.05 instead of 0.1 (experimental; verify.py reports the protected-setting and script checks as FAIL). See results/race3_v2_hold005/notes.md.
 # Sections marked PROTECTED are checked by verify.py; do not change them (see 训练说明.md).
 
 # PROTECTED. Fixed quantities.
@@ -39,7 +40,7 @@ data:
 
 rollout:
   step_s: 0.002                # PROTECTED. largest Euler step of the classical model
-  residual_hold_s: 0.1         # PROTECTED. residual is evaluated once per controller step and held
+  residual_hold_s: 0.05        # PROTECTED. residual is evaluated once per controller step and held
   horizon_s: 0.5               # training rollout length, a multiple of residual_hold_s
   stride_s: 0.1                # spacing of rollout start points
   error_scale: [0.5, 0.3, 0.1, 0.5]    # yaw rate, speed, sideslip, wheel speed: sizes that count as equal errors
