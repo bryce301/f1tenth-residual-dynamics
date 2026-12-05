@@ -1,5 +1,6 @@
 # Vehicle, data and training settings for the classical-model fit and the residual network.
-# Branch race3-floor-v2: a separate model for the race3 track floor, trained from scratch on 13 race3 recordings (7 hand-driven, 6 MPPI).
+# Branch race3-floor-v3: the race3 floor model retrained from scratch on 16 recordings: the 13 of v2 (7 hand-driven, 6 MPPI up to 6.8 m/s)
+# plus 3 MPPI race drives of 2026-12-05 up to 8.6 m/s (see 训练说明_v3补充.md).
 # Sections marked PROTECTED are checked by verify.py; do not change them (see 训练说明.md).
 
 # PROTECTED. Fixed quantities.
@@ -35,7 +36,7 @@ data:
   min_speed_mps: 0.8           # the model floors speed at 1 m/s; slower samples are not used
   min_run_s: 1.0               # shortest contiguous usable run
   validation_every: 4          # every 4th run (by length) is held out completely
-  validation_files: [race3_1130_231326.npz, race3_1202_143621.npz]   # whole recordings never seen in training: a hand-driven drift session (no impact, no wall contact) and the fastest MPPI run (6+ m/s)
+  validation_files: [race3_1130_231326.npz, race3_1202_143621.npz, race3_1205_145856.npz]   # whole recordings never seen in training: a hand-driven drift session (no impact, no wall contact), the fastest MPPI run of 12-02 (6+ m/s) and one race drive of 12-05 (29 s above 6 m/s)
 
 rollout:
   step_s: 0.002                # PROTECTED. largest Euler step of the classical model

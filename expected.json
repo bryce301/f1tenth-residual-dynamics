@@ -12,7 +12,10 @@
   "race3_1202_135706.npz": "7912c755a023ede350f9add929b25d5999af648f5127959923b59c0d789a0573",
   "race3_1202_141536.npz": "ebdbfc7e9a263eddb2ed0545f5c2fdb6f81518f11d43bff0984b64b9906ca367",
   "race3_1202_143057.npz": "cf10345a86d351e130bb6eb2b3eb19811f046faeff146a78856516bd4bbd48e7",
-  "race3_1202_143621.npz": "512ab44d396bba16a86dabd483ca7e2a47adb0dfe01d92518dfd3be9c67bd82c"
+  "race3_1202_143621.npz": "512ab44d396bba16a86dabd483ca7e2a47adb0dfe01d92518dfd3be9c67bd82c",
+  "race3_1205_141738.npz": "785b6f2c294638cd160ea817038c953b159d7bca9d425b24eef8850897bc006a",
+  "race3_1205_145856.npz": "dc0d8db4f60d9acd2a6935b7abfcde84c734f9532664cf8e07e164dca1c53cd2",
+  "race3_1205_162000.npz": "96164104d43974a798f31cae561cc557d240c638710ea97e2c597e557b28a102"
  },
  "protected": {
   "vehicle": {
@@ -31,7 +34,8 @@
    "validation_every": 4,
    "validation_files": [
     "race3_1130_231326.npz",
-    "race3_1202_143621.npz"
+    "race3_1202_143621.npz",
+    "race3_1205_145856.npz"
    ]
   },
   "rollout": {
