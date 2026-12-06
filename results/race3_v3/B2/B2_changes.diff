@@ -1,0 +1,114 @@
+diff --git a/core.py b/core.py
+index 880f888..b8b013c 100644
+--- a/core.py
++++ b/core.py
+@@ -22,6 +22,14 @@ from torch import nn
+ 
+ GRAVITY = 9.81
+ STATE_NAMES = ('yaw_rate', 'speed', 'sideslip', 'wheel_speed')
++
++
++def use_device():
++    """Run B: TRAIN_DEVICE=cuda trains on the GPU (default cpu), so that A (CPU, scripts unchanged) and B run side by side."""
++    import os
++    device = os.environ.get('TRAIN_DEVICE', 'cpu')
++    torch.set_default_device(device)
++    print(f'device: {device}', flush=True)
+ HERE = Path(__file__).resolve().parent
+ 
+ 
+@@ -203,7 +211,7 @@ def windows(runs, horizon, stride):
+             x0.append(s[i]); u.append(c[i:i + horizon]); x.append(s[i + 1:i + horizon + 1])
+     if not x0:
+         return (torch.zeros(0, 4), torch.zeros(0, horizon, 2), torch.zeros(0, horizon, 4))
+-    return tuple(torch.from_numpy(np.stack(a)) for a in (x0, u, x))
++    return tuple(torch.as_tensor(np.stack(a), device=torch.get_default_device()) for a in (x0, u, x))
+ 
+ 
+ def to_model_controls(classical, controls):
+@@ -215,7 +223,7 @@ def rollout_error(classical, residual, batch, dt, config):
+     """Scaled squared error of a rollout against the recorded states, and the raw error tensor."""
+     x0, u, x = batch
+     error = rollout(classical, residual, x0, to_model_controls(classical, u), dt, config) - x
+-    scale = torch.tensor(config['rollout']['error_scale'])
++    scale = torch.tensor(config['rollout']['error_scale'], device=error.device)
+     return ((error / scale) ** 2).mean(), error
+ 
+ 
+diff --git a/train_residual.py b/train_residual.py
+index 3a83f7d..f09fcc7 100644
+--- a/train_residual.py
++++ b/train_residual.py
+@@ -8,7 +8,7 @@ import argparse
+ import copy
+ import json
+ import torch
+-from core import (HERE, Fiala, Residual, describe, horizon_samples, load_config, load_sessions, rmse,
++from core import (HERE, use_device, Fiala, Residual, describe, horizon_samples, load_config, load_sessions, rmse,
+                   rollout_error, split_runs, to_model_controls, windows)
+ 
+ 
+@@ -17,6 +17,7 @@ def main():
+     parser.add_argument('--config'); parser.add_argument('--data', nargs='*')
+     parser.add_argument('--hidden', type=int, nargs='+')
+     args = parser.parse_args()
++    use_device()
+     config = load_config(args.config); c = config['residual']
+     torch.manual_seed(0)
+     runs, dt = load_sessions(config, args.data)
+@@ -29,6 +30,19 @@ def main():
+     residual = Residual(config, args.hidden)
+     name = 'x'.join(map(str, residual.hidden))
+     x0, u, x = train_batch
++    # B (训练说明_v3补充.md section 3): weight each training window by its start speed band (0.8-2, 2-4, 4-6, 6-8, 8+ m/s):
++    # mean window count of the bands / this band's count, at most 5. B2: the held-out error used to pick the best epoch and to
++    # stop is weighted the same way (the final report below is still unweighted).
++    edges = torch.tensor([2.0, 4.0, 6.0, 8.0])
++    band = torch.bucketize(x0[:, 1].float(), edges)
++    counts = torch.bincount(band, minlength=5).float()
++    present = counts > 0
++    band_weight = torch.where(present, (counts[present].mean() / counts.clamp(min=1)).clamp(max=5.0), torch.zeros(5))
++    weight = band_weight[band]
++    print('speed bands 0.8-2 2-4 4-6 6-8 8+: windows ' + ' '.join(f'{int(n)}' for n in counts) +
++          '; weights ' + ' '.join(f'{w:.2f}' for w in band_weight.tolist()) + f'; mean weight {weight.mean().item():.3f}')
++    scale = torch.tensor(config['rollout']['error_scale'])
++    val_weight = band_weight[torch.bucketize(val_batch[0][:, 1].float(), edges)]   # B2: same band weights on the held-out windows
+     with torch.no_grad():
+         residual.set_normalization(torch.cat([x.reshape(-1, 4), to_model_controls(classical, u).reshape(-1, 2)], -1))
+         baseline = rollout_error(classical, None, val_batch, dt, config)
+@@ -41,18 +55,22 @@ def main():
+         for i in range(0, len(order), c['batch_size']):
+             index = order[i:i + c['batch_size']]
+             optimizer.zero_grad()
+-            loss, _ = rollout_error(classical, residual, (x0[index], u[index], x[index]), dt, config)
++            _, error = rollout_error(classical, residual, (x0[index], u[index], x[index]), dt, config)
++            loss = (weight[index] * ((error / scale) ** 2).mean((1, 2))).mean()
+             loss.backward()
+             torch.nn.utils.clip_grad_norm_(residual.parameters(), 1.0)
+             optimizer.step(); total += loss.item() * len(index)
+-        with torch.no_grad():
+-            val_loss = rollout_error(classical, residual, val_batch, dt, config)[0].item()
++        with torch.no_grad():   # B2: the held-out error that picks the best epoch and stops is weighted like the training loss
++            _, val_error = rollout_error(classical, residual, val_batch, dt, config)
++            per_window = ((val_error / scale) ** 2).mean((1, 2))
++            val_loss = ((val_weight * per_window).sum() / val_weight.sum()).item()
++            val_plain = per_window.mean().item()
+         if val_loss < best - 1e-5:
+             best, best_state, stale = val_loss, copy.deepcopy(residual.state_dict()), 0
+         else:
+             stale += 1
+         if epoch % 10 == 0 or stale == 0:
+-            print(f'epoch {epoch:4d}  train {total / len(order):.4f}  held out {val_loss:.4f}{"  *" if stale == 0 else ""}', flush=True)
++            print(f'epoch {epoch:4d}  train {total / len(order):.4f}  held out weighted {val_loss:.4f} (plain {val_plain:.4f}){"  *" if stale == 0 else ""}', flush=True)
+         if stale >= c['patience']:
+             print(f'stopped: no held-out improvement for {c["patience"]} epochs')
+             break
+@@ -66,7 +84,7 @@ def main():
+     print(f'  scaled error {baseline[0].item():.4f} -> {final[0].item():.4f} ({change:+.0f} %)')
+     if change > -5:
+         print('  The residual does not clearly help on held-out data.')
+-    torch.save(residual.state_dict(), HERE / 'out' / f'residual_{name}.pt')
++    torch.save({k: v.cpu() for k, v in residual.state_dict().items()}, HERE / 'out' / f'residual_{name}.pt')
+     print(f'wrote out/residual_{name}.pt')
+ 
+ 
