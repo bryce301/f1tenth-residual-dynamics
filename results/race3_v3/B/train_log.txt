@@ -1,0 +1,396 @@
+fitted.json copied from run A (sha256 ea731d8494ff72b3); 2026年 12月 05日 星期六 17:34:00 EST
+===== TRAIN_DEVICE=cuda python train_residual.py  and  --hidden 64 64 (side by side; 64x64 in out/train_64x64.log) =====
+device: cuda
+train: 193 runs, 2007 s, of which sideslip > 10 deg: 337.3 s
+held out: 97 runs, 1117 s, of which sideslip > 10 deg: 206.6 s
+/home/nvidia/f1tenth_ws/final_project/test/residual_race3_hold005/.venv_gpu/lib/python3.12/site-packages/torch/utils/_device.py:116: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)
+  return func(*args, **kwargs)
+speed bands 0.8-2 2-4 4-6 6-8 8+: windows 3247 11394 3791 493 256; weights 1.18 0.34 1.01 5.00 5.00; mean weight 0.795
+residual 32x32; held-out error of the classical model alone: 0.1995
+epoch    0  train 0.1727  held out 0.1730  *
+epoch    1  train 0.1350  held out 0.1549  *
+epoch    2  train 0.1268  held out 0.1494  *
+epoch    3  train 0.1221  held out 0.1436  *
+epoch    4  train 0.1175  held out 0.1386  *
+epoch    5  train 0.1127  held out 0.1335  *
+epoch    6  train 0.1081  held out 0.1309  *
+epoch    7  train 0.1041  held out 0.1276  *
+epoch    8  train 0.1000  held out 0.1221  *
+epoch    9  train 0.0961  held out 0.1175  *
+epoch   10  train 0.0931  held out 0.1150  *
+epoch   11  train 0.0906  held out 0.1120  *
+epoch   12  train 0.0890  held out 0.1111  *
+epoch   13  train 0.0874  held out 0.1080  *
+epoch   14  train 0.0859  held out 0.1069  *
+epoch   15  train 0.0858  held out 0.1053  *
+epoch   16  train 0.0843  held out 0.1050  *
+epoch   17  train 0.0834  held out 0.1034  *
+epoch   18  train 0.0825  held out 0.1015  *
+epoch   19  train 0.0815  held out 0.1002  *
+epoch   20  train 0.0806  held out 0.0998  *
+epoch   21  train 0.0799  held out 0.0993  *
+epoch   22  train 0.0791  held out 0.0990  *
+epoch   23  train 0.0789  held out 0.0979  *
+epoch   25  train 0.0779  held out 0.0977  *
+epoch   26  train 0.0773  held out 0.0966  *
+epoch   27  train 0.0766  held out 0.0961  *
+epoch   28  train 0.0763  held out 0.0957  *
+epoch   30  train 0.0753  held out 0.0959
+epoch   31  train 0.0751  held out 0.0948  *
+epoch   33  train 0.0746  held out 0.0936  *
+epoch   34  train 0.0739  held out 0.0936  *
+epoch   35  train 0.0732  held out 0.0931  *
+epoch   39  train 0.0717  held out 0.0925  *
+epoch   40  train 0.0717  held out 0.0933
+epoch   41  train 0.0716  held out 0.0916  *
+epoch   42  train 0.0710  held out 0.0912  *
+epoch   45  train 0.0701  held out 0.0908  *
+epoch   47  train 0.0696  held out 0.0902  *
+epoch   48  train 0.0691  held out 0.0896  *
+epoch   49  train 0.0688  held out 0.0896  *
+epoch   50  train 0.0688  held out 0.0896
+epoch   52  train 0.0685  held out 0.0895  *
+epoch   53  train 0.0680  held out 0.0894  *
+epoch   55  train 0.0678  held out 0.0885  *
+epoch   56  train 0.0676  held out 0.0880  *
+epoch   58  train 0.0670  held out 0.0880  *
+epoch   60  train 0.0667  held out 0.0873  *
+epoch   64  train 0.0660  held out 0.0869  *
+epoch   65  train 0.0657  held out 0.0862  *
+epoch   66  train 0.0654  held out 0.0862  *
+epoch   70  train 0.0653  held out 0.0862
+epoch   71  train 0.0652  held out 0.0854  *
+epoch   72  train 0.0647  held out 0.0853  *
+epoch   74  train 0.0642  held out 0.0849  *
+epoch   76  train 0.0639  held out 0.0848  *
+epoch   77  train 0.0638  held out 0.0846  *
+epoch   79  train 0.0637  held out 0.0843  *
+epoch   80  train 0.0633  held out 0.0855
+epoch   83  train 0.0631  held out 0.0835  *
+epoch   84  train 0.0630  held out 0.0834  *
+epoch   85  train 0.0630  held out 0.0833  *
+epoch   87  train 0.0629  held out 0.0830  *
+epoch   88  train 0.0626  held out 0.0828  *
+epoch   89  train 0.0623  held out 0.0826  *
+epoch   90  train 0.0621  held out 0.0827
+epoch   91  train 0.0621  held out 0.0822  *
+epoch   97  train 0.0616  held out 0.0817  *
+epoch   98  train 0.0614  held out 0.0815  *
+epoch   99  train 0.0612  held out 0.0809  *
+epoch  100  train 0.0611  held out 0.0812
+epoch  103  train 0.0611  held out 0.0807  *
+epoch  109  train 0.0604  held out 0.0803  *
+epoch  110  train 0.0604  held out 0.0805
+epoch  117  train 0.0599  held out 0.0803  *
+epoch  120  train 0.0596  held out 0.0796  *
+epoch  127  train 0.0596  held out 0.0794  *
+epoch  130  train 0.0588  held out 0.0804
+epoch  133  train 0.0592  held out 0.0793  *
+epoch  135  train 0.0584  held out 0.0792  *
+epoch  140  train 0.0588  held out 0.0808
+epoch  142  train 0.0583  held out 0.0791  *
+epoch  147  train 0.0579  held out 0.0790  *
+epoch  150  train 0.0578  held out 0.0793
+epoch  153  train 0.0581  held out 0.0788  *
+epoch  156  train 0.0575  held out 0.0786  *
+epoch  157  train 0.0574  held out 0.0783  *
+epoch  160  train 0.0574  held out 0.0784
+epoch  164  train 0.0572  held out 0.0778  *
+epoch  170  train 0.0570  held out 0.0782
+epoch  171  train 0.0572  held out 0.0778  *
+epoch  180  train 0.0568  held out 0.0787
+epoch  184  train 0.0566  held out 0.0777  *
+epoch  186  train 0.0564  held out 0.0774  *
+epoch  189  train 0.0563  held out 0.0771  *
+epoch  190  train 0.0564  held out 0.0776
+epoch  200  train 0.0562  held out 0.0776
+epoch  203  train 0.0558  held out 0.0770  *
+epoch  210  train 0.0558  held out 0.0773
+epoch  213  train 0.0558  held out 0.0767  *
+epoch  217  train 0.0556  held out 0.0767  *
+epoch  218  train 0.0557  held out 0.0765  *
+epoch  220  train 0.0554  held out 0.0776
+epoch  227  train 0.0551  held out 0.0765  *
+epoch  230  train 0.0555  held out 0.0774
+epoch  239  train 0.0548  held out 0.0761  *
+epoch  240  train 0.0551  held out 0.0763
+epoch  249  train 0.0552  held out 0.0760  *
+epoch  250  train 0.0547  held out 0.0769
+epoch  260  train 0.0543  held out 0.0760
+epoch  265  train 0.0547  held out 0.0757  *
+epoch  269  train 0.0544  held out 0.0757  *
+epoch  270  train 0.0545  held out 0.0760
+epoch  276  train 0.0542  held out 0.0753  *
+epoch  280  train 0.0541  held out 0.0759
+epoch  287  train 0.0542  held out 0.0751  *
+epoch  290  train 0.0541  held out 0.0752
+epoch  295  train 0.0538  held out 0.0750  *
+epoch  300  train 0.0537  held out 0.0750  *
+epoch  309  train 0.0533  held out 0.0749  *
+epoch  310  train 0.0532  held out 0.0748  *
+epoch  312  train 0.0535  held out 0.0747  *
+epoch  320  train 0.0535  held out 0.0751
+epoch  323  train 0.0533  held out 0.0747  *
+epoch  327  train 0.0532  held out 0.0746  *
+epoch  330  train 0.0530  held out 0.0753
+epoch  331  train 0.0530  held out 0.0745  *
+epoch  336  train 0.0530  held out 0.0745  *
+epoch  340  train 0.0531  held out 0.0754
+epoch  341  train 0.0530  held out 0.0742  *
+epoch  350  train 0.0530  held out 0.0745
+epoch  358  train 0.0527  held out 0.0741  *
+epoch  360  train 0.0524  held out 0.0746
+epoch  370  train 0.0528  held out 0.0744
+epoch  376  train 0.0522  held out 0.0740  *
+epoch  380  train 0.0524  held out 0.0748
+epoch  382  train 0.0523  held out 0.0739  *
+epoch  390  train 0.0520  held out 0.0745
+epoch  400  train 0.0520  held out 0.0746
+epoch  401  train 0.0519  held out 0.0738  *
+epoch  402  train 0.0519  held out 0.0736  *
+epoch  410  train 0.0517  held out 0.0739
+epoch  415  train 0.0516  held out 0.0734  *
+epoch  420  train 0.0522  held out 0.0745
+epoch  429  train 0.0514  held out 0.0734  *
+epoch  430  train 0.0513  held out 0.0735
+epoch  438  train 0.0514  held out 0.0732  *
+epoch  440  train 0.0514  held out 0.0735
+epoch  450  train 0.0511  held out 0.0740
+epoch  460  train 0.0512  held out 0.0743
+epoch  470  train 0.0509  held out 0.0744
+epoch  480  train 0.0509  held out 0.0731  *
+epoch  490  train 0.0512  held out 0.0730  *
+epoch  499  train 0.0505  held out 0.0729  *
+epoch  500  train 0.0505  held out 0.0728  *
+epoch  510  train 0.0504  held out 0.0738
+epoch  512  train 0.0503  held out 0.0726  *
+epoch  520  train 0.0505  held out 0.0731
+epoch  530  train 0.0502  held out 0.0725  *
+epoch  540  train 0.0503  held out 0.0729
+epoch  550  train 0.0501  held out 0.0728
+epoch  560  train 0.0502  held out 0.0732
+epoch  570  train 0.0499  held out 0.0740
+epoch  578  train 0.0497  held out 0.0722  *
+epoch  580  train 0.0497  held out 0.0728
+epoch  590  train 0.0497  held out 0.0723
+epoch  595  train 0.0498  held out 0.0722  *
+
+held-out 0.5 s rollout RMSE   yaw rate   speed  sideslip  wheel speed
+  classical model               0.254    0.114    0.044    0.226
+  classical + residual 32x32    0.136    0.077    0.030    0.122
+  scaled error 0.1995 -> 0.0722 (-64 %)
+wrote out/residual_32x32.pt
+===== 64x64 log =====
+device: cuda
+train: 193 runs, 2007 s, of which sideslip > 10 deg: 337.3 s
+held out: 97 runs, 1117 s, of which sideslip > 10 deg: 206.6 s
+/home/nvidia/f1tenth_ws/final_project/test/residual_race3_hold005/.venv_gpu/lib/python3.12/site-packages/torch/utils/_device.py:116: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)
+  return func(*args, **kwargs)
+speed bands 0.8-2 2-4 4-6 6-8 8+: windows 3247 11394 3791 493 256; weights 1.18 0.34 1.01 5.00 5.00; mean weight 0.795
+residual 64x64; held-out error of the classical model alone: 0.1995
+epoch    0  train 0.1600  held out 0.1622  *
+epoch    1  train 0.1287  held out 0.1482  *
+epoch    2  train 0.1207  held out 0.1405  *
+epoch    3  train 0.1136  held out 0.1340  *
+epoch    4  train 0.1070  held out 0.1311  *
+epoch    5  train 0.1029  held out 0.1247  *
+epoch    6  train 0.0983  held out 0.1218  *
+epoch    7  train 0.0958  held out 0.1176  *
+epoch    8  train 0.0930  held out 0.1120  *
+epoch   10  train 0.0893  held out 0.1087  *
+epoch   11  train 0.0869  held out 0.1067  *
+epoch   12  train 0.0859  held out 0.1066  *
+epoch   13  train 0.0845  held out 0.1041  *
+epoch   14  train 0.0831  held out 0.1035  *
+epoch   15  train 0.0836  held out 0.1006  *
+epoch   18  train 0.0795  held out 0.0983  *
+epoch   19  train 0.0784  held out 0.0971  *
+epoch   20  train 0.0778  held out 0.0965  *
+epoch   21  train 0.0771  held out 0.0956  *
+epoch   24  train 0.0754  held out 0.0952  *
+epoch   25  train 0.0745  held out 0.0941  *
+epoch   26  train 0.0742  held out 0.0928  *
+epoch   28  train 0.0726  held out 0.0924  *
+epoch   30  train 0.0716  held out 0.0918  *
+epoch   31  train 0.0710  held out 0.0908  *
+epoch   33  train 0.0706  held out 0.0897  *
+epoch   34  train 0.0699  held out 0.0894  *
+epoch   35  train 0.0694  held out 0.0893  *
+epoch   36  train 0.0690  held out 0.0888  *
+epoch   38  train 0.0681  held out 0.0879  *
+epoch   40  train 0.0679  held out 0.0892
+epoch   41  train 0.0674  held out 0.0871  *
+epoch   43  train 0.0668  held out 0.0869  *
+epoch   45  train 0.0662  held out 0.0862  *
+epoch   46  train 0.0656  held out 0.0861  *
+epoch   47  train 0.0654  held out 0.0855  *
+epoch   49  train 0.0652  held out 0.0853  *
+epoch   50  train 0.0659  held out 0.0851  *
+epoch   53  train 0.0646  held out 0.0846  *
+epoch   54  train 0.0645  held out 0.0845  *
+epoch   56  train 0.0635  held out 0.0836  *
+epoch   57  train 0.0634  held out 0.0831  *
+epoch   60  train 0.0637  held out 0.0830  *
+epoch   63  train 0.0632  held out 0.0828  *
+epoch   65  train 0.0624  held out 0.0824  *
+epoch   67  train 0.0620  held out 0.0816  *
+epoch   70  train 0.0619  held out 0.0826
+epoch   71  train 0.0613  held out 0.0811  *
+epoch   72  train 0.0606  held out 0.0805  *
+epoch   78  train 0.0596  held out 0.0796  *
+epoch   80  train 0.0597  held out 0.0821
+epoch   81  train 0.0594  held out 0.0794  *
+epoch   82  train 0.0590  held out 0.0790  *
+epoch   83  train 0.0588  held out 0.0787  *
+epoch   88  train 0.0584  held out 0.0784  *
+epoch   90  train 0.0584  held out 0.0792
+epoch   91  train 0.0579  held out 0.0779  *
+epoch   96  train 0.0578  held out 0.0773  *
+epoch  100  train 0.0573  held out 0.0779
+epoch  110  train 0.0563  held out 0.0769  *
+epoch  112  train 0.0563  held out 0.0767  *
+epoch  115  train 0.0565  held out 0.0763  *
+epoch  120  train 0.0556  held out 0.0771
+epoch  122  train 0.0560  held out 0.0759  *
+epoch  129  train 0.0548  held out 0.0759  *
+epoch  130  train 0.0545  held out 0.0754  *
+epoch  133  train 0.0554  held out 0.0752  *
+epoch  140  train 0.0547  held out 0.0763
+epoch  146  train 0.0540  held out 0.0751  *
+epoch  147  train 0.0539  held out 0.0748  *
+epoch  150  train 0.0547  held out 0.0754
+epoch  154  train 0.0537  held out 0.0746  *
+epoch  157  train 0.0533  held out 0.0742  *
+epoch  160  train 0.0539  held out 0.0770
+epoch  164  train 0.0530  held out 0.0737  *
+epoch  170  train 0.0532  held out 0.0765
+epoch  180  train 0.0528  held out 0.0750
+epoch  190  train 0.0527  held out 0.0753
+epoch  200  train 0.0517  held out 0.0737
+epoch  202  train 0.0516  held out 0.0733  *
+epoch  210  train 0.0516  held out 0.0735
+epoch  215  train 0.0517  held out 0.0732  *
+epoch  216  train 0.0514  held out 0.0731  *
+epoch  218  train 0.0513  held out 0.0729  *
+epoch  220  train 0.0514  held out 0.0742
+epoch  228  train 0.0509  held out 0.0728  *
+epoch  230  train 0.0510  held out 0.0732
+epoch  231  train 0.0512  held out 0.0727  *
+epoch  233  train 0.0509  held out 0.0726  *
+epoch  240  train 0.0507  held out 0.0731
+epoch  249  train 0.0508  held out 0.0721  *
+epoch  250  train 0.0507  held out 0.0757
+epoch  260  train 0.0502  held out 0.0721  *
+epoch  268  train 0.0505  held out 0.0718  *
+epoch  270  train 0.0502  held out 0.0724
+epoch  280  train 0.0501  held out 0.0729
+epoch  290  train 0.0497  held out 0.0735
+epoch  295  train 0.0498  held out 0.0715  *
+epoch  300  train 0.0493  held out 0.0722
+epoch  310  train 0.0492  held out 0.0713  *
+epoch  320  train 0.0490  held out 0.0719
+epoch  325  train 0.0497  held out 0.0713  *
+epoch  330  train 0.0490  held out 0.0715
+epoch  332  train 0.0487  held out 0.0712  *
+epoch  340  train 0.0489  held out 0.0729
+epoch  345  train 0.0488  held out 0.0710  *
+epoch  350  train 0.0491  held out 0.0726
+epoch  360  train 0.0485  held out 0.0718
+epoch  362  train 0.0481  held out 0.0708  *
+epoch  370  train 0.0484  held out 0.0708
+epoch  376  train 0.0482  held out 0.0702  *
+epoch  380  train 0.0484  held out 0.0705
+epoch  390  train 0.0479  held out 0.0708
+epoch  400  train 0.0477  held out 0.0715
+epoch  410  train 0.0478  held out 0.0712
+epoch  412  train 0.0476  held out 0.0701  *
+epoch  420  train 0.0478  held out 0.0704
+epoch  430  train 0.0473  held out 0.0704
+epoch  436  train 0.0477  held out 0.0699  *
+epoch  440  train 0.0474  held out 0.0707
+epoch  450  train 0.0474  held out 0.0702
+epoch  454  train 0.0469  held out 0.0699  *
+epoch  459  train 0.0469  held out 0.0696  *
+epoch  460  train 0.0472  held out 0.0702
+epoch  462  train 0.0468  held out 0.0696  *
+epoch  470  train 0.0474  held out 0.0700
+epoch  480  train 0.0469  held out 0.0695  *
+epoch  490  train 0.0469  held out 0.0711
+epoch  493  train 0.0467  held out 0.0694  *
+epoch  500  train 0.0466  held out 0.0699
+epoch  510  train 0.0468  held out 0.0713
+epoch  518  train 0.0463  held out 0.0691  *
+epoch  520  train 0.0465  held out 0.0696
+epoch  530  train 0.0467  held out 0.0697
+epoch  537  train 0.0463  held out 0.0689  *
+epoch  540  train 0.0460  held out 0.0699
+epoch  550  train 0.0465  held out 0.0683  *
+epoch  560  train 0.0462  held out 0.0697
+epoch  570  train 0.0461  held out 0.0693
+epoch  580  train 0.0461  held out 0.0701
+epoch  590  train 0.0455  held out 0.0689
+
+held-out 0.5 s rollout RMSE   yaw rate   speed  sideslip  wheel speed
+  classical model               0.254    0.114    0.044    0.226
+  classical + residual 64x64    0.132    0.075    0.029    0.117
+  scaled error 0.1995 -> 0.0683 (-66 %)
+wrote out/residual_64x64.pt
+===== python evaluate.py =====
+held-out rollout RMSE (grip: |sideslip| <= 10 deg at the start of the rollout; slide: above)
+  horizon 0.5 s (10726 rollouts, 1958 start while sliding)
+                                            yaw_rate        speed     sideslip  wheel_speed
+    classical                    all           0.254        0.114        0.044        0.226
+    classical                    grip          0.245        0.113        0.040        0.221
+    classical                    slide         0.290        0.117        0.059        0.250
+    classical + residual 32x32   all           0.136        0.077        0.030        0.122
+    classical + residual 32x32   grip          0.128        0.075        0.027        0.114
+    classical + residual 32x32   slide         0.167        0.087        0.040        0.150
+    classical + residual 64x64   all           0.132        0.075        0.029        0.117
+    classical + residual 64x64   grip          0.124        0.073        0.027        0.110
+    classical + residual 64x64   slide         0.164        0.085        0.039        0.144
+  horizon 1.0 s (10241 rollouts, 1840 start while sliding)
+                                            yaw_rate        speed     sideslip  wheel_speed
+    classical                    all           0.297        0.186        0.073        0.309
+    classical                    grip          0.279        0.187        0.065        0.299
+    classical                    slide         0.369        0.185        0.103        0.352
+    classical + residual 32x32   all           0.152        0.095        0.040        0.132
+    classical + residual 32x32   grip          0.134        0.089        0.034        0.122
+    classical + residual 32x32   slide         0.216        0.119        0.062        0.174
+    classical + residual 64x64   all           0.147        0.091        0.038        0.128
+    classical + residual 64x64   grip          0.130        0.085        0.033        0.117
+    classical + residual 64x64   slide         0.205        0.115        0.058        0.170
+  horizon 2.0 s (9411 rollouts, 1607 start while sliding)
+                                            yaw_rate        speed     sideslip  wheel_speed
+    classical                    all           0.335        0.330        0.118        0.455
+    classical                    grip          0.318        0.330        0.096        0.433
+    classical                    slide         0.407        0.327        0.191        0.548
+    classical + residual 32x32   all           0.165        0.132        0.066        0.196
+    classical + residual 32x32   grip          0.143        0.115        0.044        0.148
+    classical + residual 32x32   slide         0.247        0.196        0.128        0.345
+    classical + residual 64x64   all           0.161        0.130        0.066        0.198
+    classical + residual 64x64   grip          0.141        0.111        0.044        0.145
+    classical + residual 64x64   slide         0.234        0.196        0.128        0.356
+wrote out/evaluation.png and out/evaluation.json
+===== python export_model.py =====
+wrote out/dynamics_model.json (classical + residual 32x32)
+export self-check, residual recomputed from the file vs PyTorch: maximum difference 1.49e-06
+===== python verify.py =====
+PASS  training data identical to the published files
+PASS  protected settings unchanged (vehicle, data, rollout.step_s, rollout.residual_hold_s)
+FAIL  scripts unchanged  [modified: ['core.py', 'train_residual.py']; explain every change in the feedback]
+PASS  rollout horizon is a whole number of residual intervals
+PASS  out/fitted.json exists
+PASS  fitted parameters inside their bounds
+PASS  integration step below the stability limit of the fitted model
+PASS  out/evaluation.json exists
+PASS  out/dynamics_model.json exists
+PASS  model format and interface
+PASS  exported integration settings match config.yaml
+PASS  exported parameters equal out/fitted.json
+PASS  residual layer shapes
+PASS  residual limits and speed fade equal config.yaml
+PASS  export self-check below 1e-4
+PASS  reference vectors present
+
+Overall: FAIL; wrote out/feedback.md and out/feedback.json
+B DONE 2026年 12月 05日 星期六 20:33:47 EST
