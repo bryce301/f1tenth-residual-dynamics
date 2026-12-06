@@ -1,0 +1,10 @@
+{
+ "front_cornering_stiffness_nprad": 92.11577606201172,
+ "rear_cornering_stiffness_nprad": 99.09905242919922,
+ "front_friction_coefficient": 0.39760822057724,
+ "rear_friction_coefficient": 0.4659484028816223,
+ "yaw_inertia_kgm2": 0.07547283172607422,
+ "driven_wheel_inertia_kgm2": 0.0021415092051029205,
+ "wheel_torque_per_amp_nm": 0.029030246660113335,
+ "loss_torque_nm": 0.3383333683013916
+}
